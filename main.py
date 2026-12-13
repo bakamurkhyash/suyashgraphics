@@ -16,18 +16,14 @@ def file():
     files = {
         "media": (secure_filename(media.filename), media.stream, media.content_type, media.headers)
     }
-
     data = request.form.to_dict(flat=True)
-
     data["file_available"] = file_available
-
     resp = requests.post(
         "https://ramn8n.onrender.com/webhook/0b38e455-e3d6-4d83-bd1c-70b5380ee5db",
         files = files,
         data = data,
         timeout = 60
     )
-
     return jsonify({"status": resp.status_code, "text": resp.text}), resp.status_code
 
 @app.route("/works")
